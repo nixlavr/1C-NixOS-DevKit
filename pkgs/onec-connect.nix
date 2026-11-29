@@ -97,7 +97,7 @@ stdenv.mkDerivation rec {
 
   src = fetchurl {
     url = "https://updates.1c-connect.com/desktop/distribs/1C-Connect-Linux-x64.tar.gz";
-    hash = "sha256-Q3jkeBJp4l8htNTzYEEDwYauT117HpR6K25WPd7GmYw=";
+    hash = "sha256-RWG7EoXCQdXuAKj1r3RHIvAcx4IlNNuCamp5+Firl94=";
   };
 
   sourceRoot = ".";
