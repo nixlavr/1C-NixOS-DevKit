@@ -32,11 +32,11 @@
         # домашнего каталога.
         onec-edt = self.lib.${system}.mkOnecEdt {
           archiveFile = pkgs.requireFile {
-            name = "1c_edt_distr_offline_2026.1.2_2_linux_x86_64.tar.gz";
-            sha256 = "892ea80e7b9019a7a333804cbdcbc84a1a49df47de88d13469639bed4773ec53";
+            name = "1c_edt_distr_offline_2026.2.2_21_linux_x86_64.tar.gz";
+            sha256 = "d7aad0b8793958f58787d3e52d1dcdd249bfb64856cbc1950abb0c8acd5b1884";
             message = ''
               Скачайте offline-дистрибутив 1C:EDT с releases.1c.ru и добавьте в стор:
-                nix store add-file --name 1c_edt_distr_offline_2026.1.2_2_linux_x86_64.tar.gz /путь/к/архиву
+                nix store add-file --name 1c_edt_distr_offline_2026.2.2_21_linux_x86_64.tar.gz /путь/к/архиву
             '';
           };
         };
