@@ -142,14 +142,15 @@ let
       # EDT несёт нативные библиотеки платформы 1С для всех версий начиная
       # с 8.3.8 — они тянут вырезанные из nixpkgs как EOL GTK2/WebKitGTK 4.0
       # и медиа-стек в нескольких несовместимых ABI сразу. Ни одна из этих
-      # веток не используется, а libc.so.1/libc.so.7 приходят из случайно
-      # попавших в поставку solaris/freebsd-бинарников.
+      # веток не используется, а libc.so.1/libc.so.7/libc.so.8 приходят из
+      # случайно попавших в поставку solaris/freebsd/dragonflybsd-бинарников.
       autoPatchelfIgnoreMissingDeps = [
         "coreui83.so"
         "libavcodec*.so.*"
         "libavformat*.so.*"
         "libc.so.1"
         "libc.so.7"
+        "libc.so.8"
         "libgdk-x11-2.0.so.0"
         "libgtk-x11-2.0.so.0"
         "libjavascriptcoregtk-4.0.so.18"
