@@ -2,7 +2,8 @@
 
 Генератор Nix-пакетов и модуль NixOS для официального дистрибутива
 1С:Предприятие 8.3 (сервер и клиент), а также сопутствующих компонентов:
-среда разработки 1C:EDT, PostgreSQL для 1С и клиент 1C-Connect.
+среда разработки 1C:EDT, PostgreSQL для 1С, клиент 1C-Connect, OVM и
+BSL Language Server.
 
 ## Использование пакета напрямую
 
@@ -461,6 +462,23 @@ environment.systemPackages = [ onec-devkit.packages.${system}.ovm ];
 ```sh
 ovm ls
 oscript -version
+```
+
+## BSL Language Server
+
+Пакет `onec-devkit.packages.${system}.bsl-language-server` включает BSL
+Language Server 1.0.7 и OpenJDK 21. Добавьте его в `environment.systemPackages`:
+
+```nix
+environment.systemPackages = [ onec-devkit.packages.${system}.bsl-language-server ];
+```
+
+Команда `bsl-language-server` запускает language server в режиме LSP по
+умолчанию. Для ручного анализа и справки:
+
+```sh
+bsl-language-server --help
+bsl-language-server analyze --help
 ```
 
 ## Важно про лицензию

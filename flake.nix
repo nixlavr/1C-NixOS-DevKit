@@ -40,6 +40,7 @@
             '';
           };
         };
+        bsl-language-server = pkgs.callPackage ./pkgs/bsl-language-server.nix { };
         onec-connect = pkgs.callPackage ./pkgs/onec-connect.nix { };
         ovm = pkgs.callPackage ./pkgs/ovm.nix { };
       };
