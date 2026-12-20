@@ -66,9 +66,10 @@ NixOS-модуль делает это сам, см. `client.linkToOpt`.
 генератор пакета — `onec-devkit.lib.${system}.mkPostgresql1c`, подробности —
 [PostgreSQL 1С](#postgresql-1с). Пакет 1C-Connect (без модуля, просто
 бинарник) — `onec-devkit.packages.${system}.onec-connect`, см.
-[1C-Connect](#1c-connect). Без флейков модуль можно импортировать и
-напрямую по пути (`imports = [ ./modules/module.nix ];`), если репозиторий
-склонирован локально.
+[1C-Connect](#1c-connect). OneScript Version Manager —
+`onec-devkit.packages.${system}.ovm`, см. [OVM](#ovm). Без флейков модуль
+можно импортировать напрямую по пути (`imports = [ ./modules/module.nix ];`),
+если репозиторий склонирован локально.
 
 ## NixOS-модуль
 
@@ -437,6 +438,26 @@ NixOS-модуля у него нет — подключается через `e
 
 `nixpkgs.config.allowUnfree = true` обязателен — лицензия
 `unfreeRedistributable`.
+
+## OVM и OneScript
+
+Пакет `onec-devkit.packages.${system}.ovm` включает OVM 1.6.2 и запускает его
+через Mono. Добавьте его в `environment.systemPackages`:
+
+```nix
+environment.systemPackages = [ onec-devkit.packages.${system}.ovm ];
+```
+
+Команда `ovm use stable` установит стабильный OneScript, если он ещё не
+установлен, и активирует его. Можно также выполнить отдельно `ovm install
+stable`, затем `ovm use stable`. После активации OVM добавляет каталог
+`~/.local/share/ovm/current/bin` в настройки shell; если текущая сессия его не
+видит, откройте новый терминал. Проверить установку:
+
+```sh
+ovm ls
+oscript -version
+```
 
 ## Важно про лицензию
 

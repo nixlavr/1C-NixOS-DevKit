@@ -41,6 +41,7 @@
           };
         };
         onec-connect = pkgs.callPackage ./pkgs/onec-connect.nix { };
+        ovm = pkgs.callPackage ./pkgs/ovm.nix { };
       };
 
       nixosModules.default = import ./modules/module.nix;
